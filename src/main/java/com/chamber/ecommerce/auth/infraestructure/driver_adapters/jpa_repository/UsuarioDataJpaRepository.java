@@ -2,7 +2,9 @@ package com.chamber.ecommerce.auth.infraestructure.driver_adapters.jpa_repositor
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface UsuarioDataJpaRepository extends JpaRepository<UsuarioData, String> {
+import java.util.Optional;
 
+public interface UsuarioDataJpaRepository extends JpaRepository<UsuarioData, String> {
+    Optional<UsuarioData> findByEmailAndPassword(String email, String password);
 
 }

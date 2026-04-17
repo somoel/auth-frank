@@ -3,6 +3,7 @@ package com.chamber.ecommerce.auth.infraestructure.entry_points;
 import com.chamber.ecommerce.auth.domain.model.Usuario;
 import com.chamber.ecommerce.auth.domain.model.usecase.UsuarioUseCase;
 import com.chamber.ecommerce.auth.infraestructure.driver_adapters.jpa_repository.UsuarioData;
+import com.chamber.ecommerce.auth.infraestructure.entry_points.dto.LoginRequest;
 import com.chamber.ecommerce.auth.infraestructure.mapper.UsuarioMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -35,6 +36,16 @@ public class UsuarioController {
         }
 
         return new ResponseEntity<>(usuario, HttpStatus.BAD_REQUEST);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody LoginRequest loginRequest) {
+        boolean loginExitoso = usuarioUseCase.login(loginRequest.getEmail(), loginRequest.getPassword());
+        if (loginExitoso) {
+            return new ResponseEntity<>("Login exitoso", HttpStatus.OK);
+        }
+
+        return new ResponseEntity<>("Credenciales invalidas", HttpStatus.UNAUTHORIZED);
     }
 
     @DeleteMapping("/{cedula}")

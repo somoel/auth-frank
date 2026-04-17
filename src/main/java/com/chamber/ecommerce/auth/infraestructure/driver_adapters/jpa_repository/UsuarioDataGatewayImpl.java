@@ -26,6 +26,11 @@ public class UsuarioDataGatewayImpl implements UsuarioGateway {
     }
 
     @Override
+    public Usuario buscarPorEmailYPassword(String email, String password) {
+        return repository.findByEmailAndPassword(email, password).map(usuarioMapper::toUsuario).orElse(null);
+    }
+
+    @Override
     public void eliminarUsuario(String cedula) {
         repository.deleteById(cedula);
     }

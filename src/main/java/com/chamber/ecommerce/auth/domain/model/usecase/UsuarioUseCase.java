@@ -26,6 +26,14 @@ public class UsuarioUseCase {
         }
     }
 
+    public boolean login(String email, String password) {
+        if (email == null || password == null || email.isBlank() || password.isBlank()) {
+            return false;
+        }
+        Usuario usuario = usuarioGateway.buscarPorEmailYPassword(email, password);
+        return usuario != null;
+    }
+
     public void eliminarUsuario(String cedula) {
         try {
             usuarioGateway.eliminarUsuario(cedula);
