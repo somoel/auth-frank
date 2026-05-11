@@ -7,7 +7,7 @@ public interface UsuarioGateway {
 
     Usuario buscarUsuario(String cedula);
 
-    Usuario buscarPorEmailYPassword(String email, String password);
+    Usuario buscarPorEmail(String email);
 
     void eliminarUsuario(String cedula);
 }
