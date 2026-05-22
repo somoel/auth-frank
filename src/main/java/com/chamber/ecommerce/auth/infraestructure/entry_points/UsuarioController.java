@@ -21,21 +21,13 @@ public class UsuarioController {
     public ResponseEntity<Usuario> saveUsuario(@RequestBody UsuarioData usuarioData) {
         Usuario usuario = usuarioMapper.toUsuario(usuarioData);
         Usuario usuarioValidadoGuardado = usuarioUseCase.guardarUsuario(usuario);
-        if (usuarioValidadoGuardado != null) {
-            return new ResponseEntity<>(usuarioValidadoGuardado,HttpStatus.OK);
-        }
-
-        return new ResponseEntity<>(usuarioValidadoGuardado, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(usuarioValidadoGuardado,HttpStatus.OK);
     }
 
     @GetMapping("/{cedula}")
     public ResponseEntity<Usuario> buscarById(@PathVariable String cedula) {
         Usuario usuario = usuarioUseCase.buscarUsuario(cedula);
-        if (usuario != null) {
-            return new ResponseEntity<>(usuario, HttpStatus.OK);
-        }
-
-        return new ResponseEntity<>(usuario, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(usuario, HttpStatus.OK);
     }
 
     @PostMapping("/login")
@@ -50,11 +42,7 @@ public class UsuarioController {
 
     @DeleteMapping("/{cedula}")
     public ResponseEntity<String> deleteById(@PathVariable String cedula) {
-        try {
-            usuarioUseCase.eliminarUsuario(cedula);
-            return new ResponseEntity<>("Usuario eliminado", HttpStatus.OK);
-        } catch (RuntimeException e) {
-            return new ResponseEntity<>("Usuario no encontrado", HttpStatus.NOT_FOUND);
-        }
+        usuarioUseCase.eliminarUsuario(cedula);
+        return new ResponseEntity<>("Usuario eliminado", HttpStatus.OK);
     }
 }
